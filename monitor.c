@@ -137,7 +137,6 @@ static int hora_a_entero(const char *hora) {
 }
 
 // gap en horas observadas entre dos lecturas consecutivas.
-// Ej: 08 -> 11 => gap 3, hay 2 horas sin datos (09 y 10).
 static int gap_horas(int anterior, int actual) {
     int diff = actual - anterior;
     if (diff < 0) diff += 24;
@@ -157,8 +156,6 @@ static const char *categorizar_promedio(double h, double r, double p) {
         return "Lluvioso";
     }
 
-    // OJO: en la captura aparece "751" sin símbolo.
-    // Si tu PDF dice otra cosa, cambia esta condición aquí.
     if (humedad >= 80 && humedad <= 95 && rocio > 8 && presion == 751) {
         return "Nublado";
     }
